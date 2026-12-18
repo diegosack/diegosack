@@ -1,16 +1,15 @@
-## Hi there 👋
+<h1 align="center">🦖 diegosack</h1>
+<p align="center"><b>Python · Обучение с подкреплением · Компьютерное зрение</b></p>
 
-<!--
-**diegosack/diegosack** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Когда пора прыгать через кактус? Если прыгнуть слишком рано, динозавр приземлится прямо на него. Я учу игровых агентов принимать такие решения и проверяю, как они играют в браузере.
 
-Here are some ideas to get you started:
+## Одна игра, два подхода
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+| Chrome Dino | Как агент учится играть |
+| :--- | :--- |
+| [**Double DQN**](https://github.com/diegosack/dinozavr_dqn) | Оценивает пользу каждого действия на примерах из прошлых забегов. Я настроил награду так, чтобы агент прыгал ближе к кактусу. |
+| [**PPO**](https://github.com/diegosack/trex_ai) | По результатам забегов меняет вероятность каждого действия. В репозитории есть код обучения и готовая модель для запуска в Chrome. |
+
+## 🍪 А если просто смотреть на экран?
+
+В [**Cookie Clicker**](https://github.com/diegosack/qcold_clicker) мой бот делает снимки экрана через `mss`, находит печенье с помощью `YOLO` и кликает по нему. Нажатие на `Пробел` останавливает бота.
