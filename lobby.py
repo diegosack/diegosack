@@ -9,10 +9,11 @@ def render(times,repos):
     def write(name,h,s):
         open('assets/'+name+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {h}" font-family="DejaVu Sans,sans-serif" font-weight="bold" fill="white"><rect width="900" height="{h}" rx="19" fill="#100c32"/>'+s+'</svg>')
     s='<text x="30" y="37" font-size="21" fill="#a3ffff">MATCH REPORT   /   @diegosack</text>'
-    for i,(v,l,c) in enumerate([(len(times),'КОММИТЫ','#70faff'),(len(days),'ДНЕЙ','#ff8af9'),(repos,'РЕПО','#ffe466')]):
+    for i,(v,l,c) in enumerate([(len(times),'КОММИТЫ ≤ 100','#70faff'),(len(days),'ДНЕЙ','#ff8af9'),(repos,'РЕПО','#ffe466')]):
         s+=f'<g transform="translate({30+i*289} 53)"><path fill="{c}" d="M12 0H268L256 98H0Z"/><text x="134" y="55" font-size="50" text-anchor="middle" fill="#140d38">{v}</text><text x="134" y="83" font-size="20" text-anchor="middle" fill="#140d38">{l}</text></g>'
     write('wrapped',178,s)
-    end=max(days)
+    end=max(days, default=datetime.now(timezone.utc).date())
+    visible=sum(end-timedelta(days=83)<=d<=end for d in days)
     pts=[]
     s=''
     for i in range(84):
@@ -23,7 +24,7 @@ def render(times,repos):
         color='#272451' if not n else '#00fadb' if n<4 else '#ff5af5'
         if n:pts.append((x,y))
         s+=f'<rect x="{x-15}" y="{y-15}" width="30" height="30" rx="6" fill="{color}"><title>{d} · {n}</title>'
-        if n:s+=f'<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;{len(pts)/(len(days)+2):.5f};{(len(pts)+.18)/(len(days)+2):.5f};.98;1" dur="12s" repeatCount="indefinite"/>'
+        if n:s+=f'<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;{len(pts)/(visible+2):.5f};{(len(pts)+.18)/(visible+2):.5f};.98;1" dur="12s" repeatCount="indefinite"/>'
         s+='</rect>'
     path=';'.join(f'{x} {y}' for x,y in [(-20,36)]+pts+[(930,159),(950,159)])
     for i in range(6,-1,-1):
@@ -33,4 +34,6 @@ def render(times,repos):
     write('snake',196,s)
 if __name__=='__main__':
     items=api('search/commits?q=author:diegosack+user:diegosack&sort=author-date&order=desc&per_page=100')['items']
+    if not items:
+        raise RuntimeError("Empty commit search. Keeping previous results.")
     render([x['commit']['author']['date'] for x in items if not x["repository"]["private"]],api('users/diegosack')['public_repos'])
